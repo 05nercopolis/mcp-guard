@@ -651,7 +651,7 @@ mod tests {
         let report = audit_tools(&manifest);
         assert_eq!(report.target_kind, "mcp_tools");
         assert!(report.passed);
-        assert!(report.findings.is_empty());
+        assert_eq!(report.findings, Vec::new());
     }
 
     #[test]

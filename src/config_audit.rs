@@ -604,16 +604,12 @@ fn is_env_reference(val: &str) -> bool {
     {
         return true;
     }
-    if val.starts_with('%')
+    val.starts_with('%')
         && val.ends_with('%')
         && val.len() > 2
         && val[1..val.len() - 1]
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || b == b'_')
-    {
-        return true;
-    }
-    false
 }
 
 fn is_placeholder(val: &str) -> bool {
@@ -835,7 +831,7 @@ mod tests {
         let report = audit_config_value(&cfg);
         assert_eq!(report.target_kind, "mcp_config");
         assert!(report.passed);
-        assert!(report.findings.is_empty());
+        assert_eq!(report.findings, Vec::new());
     }
 
     #[test]

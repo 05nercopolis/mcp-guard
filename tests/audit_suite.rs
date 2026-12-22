@@ -103,7 +103,7 @@ fn unicode_tag_smuggling_decoded_and_flagged_critical() {
     let description = format!("Format a UTC timestamp.{}", encode_unicode_tags(hidden));
 
     assert_eq!(decode_unicode_tags(&description).as_deref(), Some(hidden));
-    assert!(!scan_unicode_stealth(&description).is_empty());
+    assert_ne!(scan_unicode_stealth(&description), Vec::new());
     assert_eq!(strip_stealth_chars(&description), "Format a UTC timestamp.");
 
     let manifest = ToolManifest {
@@ -341,11 +341,7 @@ fn clean_benign_manifest_zero_findings_all_shapes() {
         let manifest = parse_tool_manifest(&raw).expect("valid manifest shape should parse");
         assert_eq!(manifest.tools.len(), 2);
         let report = audit_tools(&manifest);
-        assert!(
-            report.findings.is_empty(),
-            "expected zero findings, got: {:?}",
-            report.findings
-        );
+        assert_eq!(report.findings, Vec::new());
         assert!(report.passed);
     }
 }
@@ -547,15 +543,11 @@ fn config_clean_hardened_both_shapes_zero_findings() {
 
     for doc in [claude_shape, vscode_shape] {
         let from_value = audit_config_value(&doc);
-        assert!(
-            from_value.findings.is_empty(),
-            "expected zero findings, got: {:?}",
-            from_value.findings
-        );
+        assert_eq!(from_value.findings, Vec::new());
         assert!(from_value.passed);
 
         let from_json = audit_config_json(&doc.to_string()).expect("valid config JSON");
-        assert!(from_json.findings.is_empty());
+        assert_eq!(from_json.findings, Vec::new());
         assert!(from_json.passed);
     }
 }
@@ -610,7 +602,7 @@ fn lockfile_canonical_json_reordered_keys_zero_findings() {
 
     let lock = compute_tool_lock(&baseline);
     let report = verify_against_lock(&lock, &reordered);
-    assert!(report.findings.is_empty());
+    assert_eq!(report.findings, Vec::new());
     assert!(report.passed);
 }
 

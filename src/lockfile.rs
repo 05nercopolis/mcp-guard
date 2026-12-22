@@ -313,7 +313,7 @@ mod tests {
         let report = verify_against_lock(&lock, &reordered);
         assert_eq!(report.target_kind, "mcp_lockfile");
         assert!(report.passed);
-        assert!(report.findings.is_empty());
+        assert_eq!(report.findings, Vec::new());
     }
 
     #[test]
