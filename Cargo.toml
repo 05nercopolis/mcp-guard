@@ -8,6 +8,7 @@ description = "Static security auditor and rug-pull lockfile verifier for Model 
 repository = "https://github.com/05nercopolis/mcp-guard"
 keywords = ["mcp", "security", "ai-agents", "sarif", "supply-chain"]
 categories = ["command-line-utilities", "development-tools", "security"]
+exclude = ["/site"]
 
 [lints.rust]
 unsafe_code = "deny"

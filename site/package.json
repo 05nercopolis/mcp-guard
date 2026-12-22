@@ -1,0 +1,30 @@
+{
+  "name": "mcp-guard-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "cargo build --manifest-path engine/Cargo.toml --release --locked --target wasm32-unknown-unknown",
+    "predev": "npm run wasm",
+    "dev": "vite",
+    "prebuild": "npm run wasm",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "pretest": "npm run wasm && cargo build --manifest-path ../Cargo.toml --locked",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
+  }
+}
