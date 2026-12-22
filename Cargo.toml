@@ -1,0 +1,28 @@
+[package]
+name = "mcp-guard"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+description = "Static security auditor and rug-pull lockfile verifier for Model Context Protocol (MCP) tool manifests and client configs with SARIF 2.1.0 output."
+repository = "https://github.com/05nercopolis/mcp-guard"
+keywords = ["mcp", "security", "ai-agents", "sarif", "supply-chain"]
+categories = ["command-line-utilities", "development-tools", "security"]
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = "deny"
+pedantic = "warn"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+thiserror = "2"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = "3"
